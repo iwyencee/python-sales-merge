@@ -9,7 +9,8 @@ COLS = ["order_id", "line_id", "date", "sku", "product", "quantity", "unit_price
 
 
 def build(folder: Path) -> Report:
-    paths = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".csv", ".xlsx"} and not p.name.startswith("~$"))
+    paths = sorted(p for p in folder.rglob("*")
+                   if p.is_file() and p.suffix.lower() in {".csv", ".xlsx"} and not p.name.startswith("~$"))
     if not paths:
         raise InputError("Во входной папке нет CSV/XLSX")
     groups = defaultdict(list)
